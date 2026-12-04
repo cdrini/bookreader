@@ -1,0 +1,20 @@
+# npm-style flat node_modules: jest's transformIgnorePatterns allowlist
+# (package.json) only matches packages at node_modules/<name>/.
+nodeLinker: hoisted
+
+saveExact: true
+
+# Supply-chain cooldown: don't resolve a package version until it has been
+# published this long (minutes; 20160 = 14 days). Matches renovate.json.
+minimumReleaseAge: 20160
+minimumReleaseAgeExclude:
+  # Needed early for Chrome 158 support in e2e tests.
+  - testcafe@3.7.8
+
+# pnpm requires an explicit decision on every dependency install script. None
+# of these are needed to build or test.
+allowBuilds:
+  '@parcel/watcher': false
+  core-js: false
+  sharp: false
+  unrs-resolver: false

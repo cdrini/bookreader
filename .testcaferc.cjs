@@ -1,7 +1,7 @@
 // @ts-check
 /** @type {TestCafeConfigurationOptions} */
 module.exports = {
-  appCommand: "npm run serve",
+  appCommand: "pnpm run serve",
   browsers: [
     "chrome:headless --disable-features=LocalNetworkAccessChecks",
     // "firefox:headless",

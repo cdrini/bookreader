@@ -16,10 +16,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org/
-      - run: npm ci
-      - run: npm run build
-      - run: npm publish --tag next
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      # --no-git-checks: releases are cut from a tag, so HEAD is detached
+      - run: pnpm publish --tag next --no-git-checks

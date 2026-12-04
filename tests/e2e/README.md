@@ -4,7 +4,7 @@
 
 To run all tests in all browsers currently specified, run
 
-`npm run test:e2e`
+`pnpm run test:e2e`
 
 The list of browsers TestCafe will attempt to use are stored in
 `.testcaferc.json`.
@@ -19,15 +19,15 @@ test fixture.
 
 To run all tests in one or more specified browsers, supply the names of the
 application executables after the command above. For example, if you only want
-to run tests in Chrome, run `npm run test:e2e chrome`. To run
-in both Chrome and Safari, run `npm run test:e2e chrome,safari`.
+to run tests in Chrome, run `pnpm run test:e2e chrome`. To run
+in both Chrome and Safari, run `pnpm run test:e2e chrome,safari`.
 
 ### Testing in Chrome using device emulation
 
 You can specify device presets or specify custom parameters for Chrome's
 device emulation when starting tests. For example:
 
-`npm run test:e2e "chrome:emulation:width=414;height=736;mobile=true;orientation=vertical;touch=true"`
+`pnpm run test:e2e "chrome:emulation:width=414;height=736;mobile=true;orientation=vertical;touch=true"`
 
 ### Testing on remote devices
 
@@ -37,7 +37,7 @@ like to connect to the test runner. For example, to test Chrome on both a
 phone and tablet, you'd specify '2' remote browsers. If you're only testing
 on a phone, but are testing in Chrome and Safari, you'd also specify '2'.
 
-`npm test:e2e remote:2`
+`pnpm run test:e2e remote:2`
 
 This will provide you with a URL that you then visit in each browser. The URL
 will look something like `http://127.0.0.1:52902/browser/connect`.
@@ -46,13 +46,13 @@ will look something like `http://127.0.0.1:52902/browser/connect`.
 
 To run a particular fixture, add the path to the file at the end of your arguments list.
 
-`npm run test:e2e chrome tests/e2e/example.test.js`
+`pnpm run test:e2e chrome tests/e2e/example.test.js`
 
 ### Testing netlify or archive.org
 
 ```sh
-BASE_URL='https://lucid-poitras-9a1249.netlify.app' npx testcafe
-BASE_URL='https://archive.org' npx testcafe
+BASE_URL='https://lucid-poitras-9a1249.netlify.app' pnpm exec testcafe
+BASE_URL='https://archive.org' pnpm exec testcafe
 ```
 
 ### Testing any OCAID
@@ -60,11 +60,11 @@ BASE_URL='https://archive.org' npx testcafe
 For OCAIDs you should pick the specific test file to run, since things like autoplay tests won't work. The main tests are in `base.test.js`.
 
 ```sh
-OCAIDS='goody,goodytwoshoes00newyiala' npx testcafe tests/e2e/base.test.js
-OCAIDS='goody,goodytwoshoes00newyiala' BASE_URL='https://archive.org' npx testcafe tests/e2e/base.test.js
+OCAIDS='goody,goodytwoshoes00newyiala' pnpm exec testcafe tests/e2e/base.test.js
+OCAIDS='goody,goodytwoshoes00newyiala' BASE_URL='https://archive.org' pnpm exec testcafe tests/e2e/base.test.js
 
 # right to left book; note this also runs the base tests
-OCAIDS='gendaitankashu00meijuoft' BASE_URL='https://archive.org' npx testcafe tests/e2e/rightToLeft.test.js
+OCAIDS='gendaitankashu00meijuoft' BASE_URL='https://archive.org' pnpm exec testcafe tests/e2e/rightToLeft.test.js
 ```
 
 ### Running tests with browserstack
@@ -79,10 +79,10 @@ Note: This is not compatible with Windows. You will need to run it inside a WSL 
 export BROWSERSTACK_USERNAME="YOUR_USERNAME"
 export BROWSERSTACK_ACCESS_KEY="YOUR_ACCESS_KEY"
 
-BASE_URL='https://archive.org' OCAIDS='goody,goodytwoshoes00newyiala' npx testcafe 'browserstack:iPad Pro 12.9 2018@15' tests/e2e/base.test.js
+BASE_URL='https://archive.org' OCAIDS='goody,goodytwoshoes00newyiala' pnpm exec testcafe 'browserstack:iPad Pro 12.9 2018@15' tests/e2e/base.test.js
 ```
 
-See a list of available browsers with `npx testcafe -b browserstack`. Note there are some browsers which appear to not work for some reason (eg `browserstack:iPad Mini 4@9.3`).
+See a list of available browsers with `pnpm exec testcafe -b browserstack`. Note there are some browsers which appear to not work for some reason (eg `browserstack:iPad Mini 4@9.3`).
 
 Read more about other options/etc at the browserstack docs: https://www.browserstack.com/docs/automate/selenium/getting-started/nodejs/testcafe .
 

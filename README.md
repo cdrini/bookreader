@@ -22,16 +22,17 @@ See live examples:
 
 ## Demos
 
-See `BookReaderDemo` directory. These can be tested by building the source files (make sure [Node.js is installed](https://nodejs.org/en/download/)):
+See `BookReaderDemo` directory. These can be tested by building the source files (make sure [Node.js](https://nodejs.org/en/download/) and [pnpm](https://pnpm.io/installation) are installed; the pnpm version is pinned by `packageManager` in `package.json`):
 
 ```bash
-npm run build
+pnpm install
+pnpm run build
 ```
 
 and starting a simple web server in the root directory:
 
 ```
-npm run serve
+pnpm run serve
 ```
 
 And then open `http://localhost:8000/BookReaderDemo/demo-simple.html`.
@@ -145,7 +146,7 @@ The Fragment Change message is sent to the parent window when the embedded BookR
 
 (updates?)
 
-The source JavaScript is written in ES6 (located in the `src/js` directory) and in ES5 (located in `BookReader`). `npm run serve-dev` starts an auto-reloading dev server, that builds js/css that has been edited at `localhost:8000`.
+The source JavaScript is written in ES6 (located in the `src/js` directory) and in ES5 (located in `BookReader`). `pnpm run serve-dev` starts an auto-reloading dev server, that builds js/css that has been edited at `localhost:8000`.
 
 ### Developing icons
 To see local icon package changes in bookreader, you'll need to install core-js into the icon package and link into bookreader.
@@ -154,15 +155,13 @@ Let's use `icon-share` as an example.
 1.  Confirm your icon package is working properly in the iaux-icons demo
 2.  Navigate to your icon package (`iaux-icons/packages/icon-share`) and run command: `npm install core-js`
     -  You shouldn't need to commit any of these core-js changes
-3.  From within your icon package directory run command: `npm link`
-    -  You can use the command `npm ls -g` to confirm your local package now appears in the registry
-4.  Navigate to `/bookreader` and run command: `npm link @internetarchive/icon-share`
-    -  You can use the command `npm ls |grep icon-share` to confirm icon-share is now a link to your local directory
-5. You may now start a local server to see your changes by running command: `npm run serve-dev`
+3.  Navigate to `/bookreader` and run command: `pnpm link ../iaux-icons/packages/icon-share` (the path to your icon package)
+    -  This writes `link:` entries into `package.json`, `pnpm-workspace.yaml` and `pnpm-lock.yaml`; don't commit those changes. You can use the command `pnpm ls @internetarchive/icon-share` to confirm icon-share is now a link to your local directory
+4. You may now start a local server to see your changes by running command: `pnpm run serve-dev`
 
 ## Releases
 
-To version bump the repo and prepare a release, run `npm version major|minor|patch` (following [semver](https://semver.org/)), then (something like) `git push origin HEAD --tags`. It'll automatically update the version number where it appears, build the files, and ask you to update the CHANGELOG.
+To version bump the repo and prepare a release, run `pnpm version major|minor|patch` (following [semver](https://semver.org/)), then (something like) `git push origin HEAD --tags`. It'll automatically update the version number where it appears, build the files, and ask you to update the CHANGELOG.
 
 We release BookReader [in-repo as tags](https://github.com/internetarchive/bookreader/releases) & also as a node module [@internetarchive/bookreader](https://www.npmjs.com/package/@internetarchive/bookreader)
 
@@ -174,15 +173,15 @@ include unit tests and/or update tests accordingly. [Current code coverage can b
 ### End to end tests
 We also have end to end tests using [Testcafe](https://devexpress.github.io/testcafe/documentation/getting-started/).  We write tests for the repo itself and also for our use on archive.org. You can read about them in [here](./tests/e2e/README.md). These are relatively easy to do, and a fantastic way of getting introduced to the wonders of BookReader.  Check the project board for open tickets to work on.  And if you don't see a test for something you spotted, feel free to make an issue.
 
-To run all local end to end tests, run command: `npm run test:e2e`
+To run all local end to end tests, run command: `pnpm run test:e2e`
 
-To keep end to end test server on while developing, run command: `npm run test:e2e:dev`
+To keep end to end test server on while developing, run command: `pnpm run test:e2e:dev`
 
 ### Unit tests
 We have unit tests and use Jest to run them.
 For mocks, we use Jest's internal mocking mechanism and Sinon to set spies.
 
-To run all local unit tests, run command: `npm run test`
+To run all local unit tests, run command: `pnpm run test`
 
 ## Ways to contribute
 

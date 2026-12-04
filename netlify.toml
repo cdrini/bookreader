@@ -1,3 +1,7 @@
+[build]
+  # Overrides the build command set in the Netlify UI
+  command = "pnpm run build"
+
 [build.environment]
   # Keep in sync with CI in .github/workflows/node.js.yml
   NODE_VERSION = "24"
